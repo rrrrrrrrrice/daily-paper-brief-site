@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>核心论文简报 2026-12-11 - 2026-12-11</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="page-day">
+  <header class="day-header">
+    <div class="site-shell">
+      <a class="back-link" href="../index.html">返回日期索引</a>
+      <p class="eyebrow">Daily Paper Brief</p>
+      <h1>2026-12-11 核心论文简报</h1>
+      <p class="hero__meta">面向对象：AI时序、多任务、多模态视觉与可控核聚变研究。</p>
+      <p class="hero__meta">信息检索截止时间：2026-12-11T09:48:21+08:00</p>
+      <div class="hero__overview">
+        <p>今日结论摘要：主推荐FAIRER、SAFE、HeteroMix，分别检查对比负例纠偏、缺模态可靠残差与时频动态融合。独立正式CVPR2025回看FlashSloth和VidHalluc。P1滚动KV、P2 RGB Anchors、P4 FraCT各1篇，P3独立候选0。均首次归档回看，非当日新增，四项完整目标与直接聚变AI合格增量保留本轮空缺判断。</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout site-shell">
+    <aside class="sidebar">
+      <div class="sidebar__block">
+        <h2>当天索引</h2>
+        <p class="sidebar__hint">按主题和论文跳转，快速定位当天条目。</p>
+        <ul class="toc-list">
+          <li class="toc-section">
+            <a href="#section-1">2025-2026 顶会/顶刊回看推荐</a>
+            <ul>
+              <li><a href="#paper-7">07 FlashSloth：嵌入式视觉压缩与指令细节查询</a></li>
+              <li><a href="#paper-8">08 VidHalluc：动作与时序幻觉的成对视频评估</a></li>
+            </ul>
+          </li>
+          <li class="toc-section">
+            <a href="#section-2">P1 本轮空缺判断</a>
+            <ul>
+            </ul>
+          </li>
+          <li class="toc-section">
+            <a href="#section-3">P2 本轮空缺判断</a>
+            <ul>
+            </ul>
+          </li>
+          <li class="toc-section">
+            <a href="#section-4">P3 本轮空缺判断</a>
+            <ul>
+            </ul>
+          </li>
+          <li class="toc-section">
+            <a href="#section-5">P4 本轮空缺判断</a>
+            <ul>
+            </ul>
+          </li>
+          <li class="toc-section">
+            <a href="#section-6">主推荐 · 多传感器自监督</a>
+            <ul>
+              <li><a href="#paper-1">01 FAIRER：双证据一致的时序对比学习负例纠偏</a></li>
+            </ul>
+          </li>
+          <li class="toc-section">
+            <a href="#section-7">主推荐 · 时序建模</a>
+            <ul>
+              <li><a href="#paper-3">03 HeteroMix：按窗口与通道融合时间和频谱预测</a></li>
+            </ul>
+          </li>
+          <li class="toc-section">
+            <a href="#section-8">主推荐 · 缺模态融合</a>
+            <ul>
+              <li><a href="#paper-2">02 SAFE：共享预测锚点与可靠私有残差</a></li>
+            </ul>
+          </li>
+          <li class="toc-section">
+            <a href="#section-9">在研课题 P1 · 流式缓存</a>
+            <ul>
+              <li><a href="#paper-4">04 滚动KV缓存：以有界陈旧换取流式预测加速</a></li>
+            </ul>
+          </li>
+          <li class="toc-section">
+            <a href="#section-10">在研课题 P2 · RGB-Event融合</a>
+            <ul>
+              <li><a href="#paper-5">05 RGB锚点与事件更新：慢快路径维护几何状态</a></li>
+            </ul>
+          </li>
+          <li class="toc-section">
+            <a href="#section-11">在研课题 P4 · 查询覆盖压缩</a>
+            <ul>
+              <li><a href="#paper-6">06 FraCT：帧级相关性指导全局Token覆盖与合并</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="sidebar__block">
+        <h2>页面目录</h2>
+        <ul>
+          <li><a href="#top-picks">今日必读</a></li>
+          <li><a href="#trend-notes">趋势判断</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="content">
+      <section class="panel" id="top-picks">
+        <div class="panel__head">
+          <h2>今日必读</h2>
+          <button class="ghost-button" data-filter-top>只看重点</button>
+        </div>
+        <div class="cards">
+          <article class="card card--top" data-paper-card data-top-pick="true">
+            <div class="card__rank">01</div>
+            <div class="card__body">
+              <h3><a href="#paper-1">FAIRER：双证据一致的时序对比学习负例纠偏</a></h3>
+              <p class="card__subtitle">FAIRER: False-Negative Mining with Representation-based Classifiers and Raw-signal Priors for Multi-sensor Time Series Contrastive Learning</p>
+              <div class="chip-row">
+                <span class="chip">主推荐 · 多传感器自监督</span>
+                <span class="chip chip--muted">Wed, 9 Dec 2026 15:39:30 UTC，arXiv v1，近期回看，非当日新增</span>
+                <span class="chip chip--accent">conditional</span>
+              </div>
+              <p>近期回看，非当日新增。用表征分类器与独立信号统计共同筛选假负例，直接触及多诊断对比学习的错误监督。相关性高，创新在双证据约束，工程上只改训练损失，证据来自原始全文与附录。首次归档，不以仓库名推断AAAI正式接收。</p>
+            </div>
+          </article>
+          <article class="card card--top" data-paper-card data-top-pick="true">
+            <div class="card__rank">02</div>
+            <div class="card__body">
+              <h3><a href="#paper-2">SAFE：共享预测锚点与可靠私有残差</a></h3>
+              <p class="card__subtitle">SAFE: A Shared-Anchored Framework with Reliable Residual Correction for Incomplete Multimodal Learning</p>
+              <div class="chip-row">
+                <span class="chip">主推荐 · 缺模态融合</span>
+                <span class="chip chip--muted">Wed, 9 Dec 2026 09:29:47 UTC，arXiv v1，近期回看，非当日新增</span>
+                <span class="chip chip--accent">conditional</span>
+              </div>
+              <p>近期回看，非当日新增。缺失时只补可迁移共享表示，避免猜测不存在的私有证据，适合建立诊断缺模态基线。相关性高，机制清晰，双编码与两阶段训练有成本。原始全文覆盖分割和分类，不作为已解决聚变预警的证明。</p>
+            </div>
+          </article>
+          <article class="card card--top" data-paper-card data-top-pick="true">
+            <div class="card__rank">03</div>
+            <div class="card__body">
+              <h3><a href="#paper-3">HeteroMix：按窗口与通道融合时间和频谱预测</a></h3>
+              <p class="card__subtitle">HeteroMix: Dominance-Aware Time-Frequency Fusion for Heterogeneous Multivariate Time Series Forecasting</p>
+              <div class="chip-row">
+                <span class="chip">主推荐 · 时序建模</span>
+                <span class="chip chip--muted">Wed, 9 Dec 2026 02:33:16 UTC，arXiv v1，近期回看，非当日新增</span>
+                <span class="chip chip--accent">conditional</span>
+              </div>
+              <p>近期回看，非当日新增。适合检查同一诊断通道在趋势和周期主导状态间切换的建模假设。相关性高，可作为简单可落地双分支基线，证据含原始全文及受控合成设计。规则采样边界明确，不包装成不规则统一模型。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="section-1">
+        <div class="panel__head">
+          <h2>2025-2026 顶会/顶刊回看推荐</h2>
+        </div>
+        <article class="paper-card" id="paper-7" data-paper-card data-top-pick="false">
+          <div class="paper-card__rank">01</div>
+          <div class="paper-card__body">
+            <div class="paper__header">
+              <div>
+              <p class="paper__section">2025-2026 顶会/顶刊回看推荐</p>
+              <h3>FlashSloth：嵌入式视觉压缩与指令细节查询</h3>
+              <p class="paper__subtitle">FlashSloth : Lightning Multimodal Large Language Models via Embedded Visual Compression</p>
+              </div>
+              <div class="paper__meta">
+                <span class="chip">2025年6月，CVPR 2025，CVF正式论文集，非当日新增</span>
+                <span class="chip chip--accent">conditional</span>
+              </div>
+            </div>
+            <p class="paper-card__summary">非当日新增，CVPR 2025顶会顶刊回看推荐。正式CVF页和论文PDF核验。今天重读价值在于用嵌入查询补偿池化损失，与FraCT的训练外压缩构成方法对照。最小验证是在相同token数比较池化与池化加属性查询，不占主推荐或P4名额。</p>
+            <div class="paper__grid">
+              <div>
+                <h4>作者 / 机构</h4>
+                <p>Bo Tong, Bokai Lai, Yiyi Zhou, Gen Luo, Yunhang Shen, Ke Li, Xiaoshuai Sun, Rongrong Ji</p>
+                <p class="muted">厦门大学，腾讯优图，上海人工智能实验室</p>
+              </div>
+              <div>
+                <h4>原始链接</h4>
+                <p class="link-row">
+<a href="https://openaccess.thecvf.com/content/CVPR2025/html/Tong_FlashSloth__Lightning_Multimodal_Large_Language_Models_via_Embedded_Visual_CVPR_2025_paper.html" target="_blank" rel="noreferrer">论文</a><a href="https://openaccess.thecvf.com/content/CVPR2025/papers/Tong_FlashSloth__Lightning_Multimodal_Large_Language_Models_via_Embedded_Visual_CVPR_2025_paper.pdf" target="_blank" rel="noreferrer">PDF</a><a href="https://github.com/codefanw/FlashSloth" target="_blank" rel="noreferrer">项目页</a>                </p>
+              </div>
+            </div>
+            <details class="paper__details" >
+              <summary>展开详情</summary>
+              <div class="paper__details-body">
+                <section class="paper-block"><h4>选取理由</h4><p>非当日新增，CVPR 2025顶会顶刊回看推荐。正式CVF页和论文PDF核验。今天重读价值在于用嵌入查询补偿池化损失，与FraCT的训练外压缩构成方法对照。最小验证是在相同token数比较池化与池化加属性查询，不占主推荐或P4名额。</p></section>
+                <section class="paper-block">
+                  <h4>研究背景</h4>
+                  <p class="paper-block__note">由原简报的核心问题、选取理由和相关性整理，不替代原文背景综述。</p>
+                  <p>小语言骨干并不自动带来低响应时延，视觉token数量仍可能主导输入计算。仅压缩视觉冗余可能损失小目标与文字细节，单独增加复杂桥接器又带来训练开销。FlashSloth在压缩阶段兼顾视觉显著性和指令相关细节，提供一种需要训练的紧凑架构路线。
+从本日报的选取理由看，非当日新增，CVPR 2025顶会顶刊回看推荐。正式CVF页和论文PDF核验。今天重读价值在于用嵌入查询补偿池化损失，与FraCT的训练外压缩构成方法对照。最小验证是在相同token数比较池化与池化加属性查询，不占主推荐或P4名额。</p>
+                </section>
+                <section class="paper-block"><h4>核心问题</h4><p>如何在减少视觉输入时保留指令所需细节，并让压缩模块与小型语言模型共同适配。
+对当前主题的关键意义在于：原始应用领域：紧凑视觉语言模型。可迁移模块或训练目标：注意力池化后指令查询细节。对应在研问题：检验压缩后小范围关键属性能否被补偿。预期计算和显存影响：token减少可减语言侧成本，但新增查询和训练成本需要分项计量。主要失效条件或数据风险：属性提示遗漏前兆、压缩丢失不可恢复细节。最小验证实验：冻结同一视觉特征，比较等token池化及查询补偿，统计小目标属性准确率、时延和训练预算。</p></section>
+                <section class="paper-block paper-block--method">
+                  <h4>方法与关键创新</h4>
+                  <p>空间注意力池化形成紧凑视觉表示，再用Embedded Query模块在模型内部查询指令相关细节。嵌入查询用于补偿池化丢失的信息。该设计需要训练，不是直接装入任意冻结模型即可得到相同收益。
+阅读时需要把方法设计与主要结果一起看：CVF正式摘要确认与InternVL-2、MiniCPM-V2、Qwen2-VL等紧凑模型比较，在多个视觉语言任务验证压缩与性能平衡。本轮核验正式摘要、架构正文与书目，不引用未逐表审计的显存和速度范围。</p>
+                </section>
+                <section class="paper-block"><h4>实验结果</h4><p>CVF正式摘要确认与InternVL-2、MiniCPM-V2、Qwen2-VL等紧凑模型比较，在多个视觉语言任务验证压缩与性能平衡。本轮核验正式摘要、架构正文与书目，不引用未逐表审计的显存和速度范围。</p></section>
+                <section class="paper-block"><h4>局限性</h4><p>与其他模型的差异同时包含骨干和训练配置，不能把总收益全部归因压缩器。静态图像结果不能证明跨帧率或原生事件稳健。代码仓库仅核可达，不等于复现或可直接替换。</p></section>
+                <section class="paper-block"><h4>总结</h4><p>作为需训练的细节补偿对照，与训练外覆盖方法分别计费。</p></section>
+                <section class="paper-block"><h4>研究相关性与启发</h4><p>原始应用领域：紧凑视觉语言模型。可迁移模块或训练目标：注意力池化后指令查询细节。对应在研问题：检验压缩后小范围关键属性能否被补偿。预期计算和显存影响：token减少可减语言侧成本，但新增查询和训练成本需要分项计量。主要失效条件或数据风险：属性提示遗漏前兆、压缩丢失不可恢复细节。最小验证实验：冻结同一视觉特征，比较等token池化及查询补偿，统计小目标属性准确率、时延和训练预算。</p></section>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article class="paper-card" id="paper-8" data-paper-card data-top-pick="false">
+          <div class="paper-card__rank">02</div>
+          <div class="paper-card__body">
+            <div class="paper__header">
+              <div>
+              <p class="paper__section">2025-2026 顶会/顶刊回看推荐</p>
+              <h3>VidHalluc：动作与时序幻觉的成对视频评估</h3>
+              <p class="paper__subtitle">VidHalluc: Evaluating Temporal Hallucinations in Multimodal Large Language Models for Video Understanding</p>
+              </div>
+              <div class="paper__meta">
+                <span class="chip">2025年6月，CVPR 2025，CVF正式论文集，非当日新增</span>
+                <span class="chip chip--accent">conditional</span>
+              </div>
+            </div>
+            <p class="paper-card__summary">非当日新增，CVPR 2025顶会顶刊回看推荐。CVF正式页和PDF核验。今天重读价值在于为Token压缩补上动作、顺序与转场反例，避免只看平均问答分数。最小验证是在同场景成对片段中插入或移除瞬态，对比压缩前后的错误肯定率。独立于主推荐和P4候选。</p>
+            <div class="paper__grid">
+              <div>
+                <h4>作者 / 机构</h4>
+                <p>Chaoyu Li, Eun Woo Im, Pooyan Fazli</p>
+                <p class="muted">亚利桑那州立大学</p>
+              </div>
+              <div>
+                <h4>原始链接</h4>
+                <p class="link-row">
+<a href="https://openaccess.thecvf.com/content/CVPR2025/html/Li_VidHalluc_Evaluating_Temporal_Hallucinations_in_Multimodal_Large_Language_Models_for_CVPR_2025_paper.html" target="_blank" rel="noreferrer">论文</a><a href="https://openaccess.thecvf.com/content/CVPR2025/papers/Li_VidHalluc_Evaluating_Temporal_Hallucinations_in_Multimodal_Large_Language_Models_for_CVPR_2025_paper.pdf" target="_blank" rel="noreferrer">PDF</a><a href="https://people-robots.github.io/vidhalluc" target="_blank" rel="noreferrer">项目页</a>                </p>
+              </div>
+            </div>
+            <details class="paper__details" >
+              <summary>展开详情</summary>
+              <div class="paper__details-body">
+                <section class="paper-block"><h4>选取理由</h4><p>非当日新增，CVPR 2025顶会顶刊回看推荐。CVF正式页和PDF核验。今天重读价值在于为Token压缩补上动作、顺序与转场反例，避免只看平均问答分数。最小验证是在同场景成对片段中插入或移除瞬态，对比压缩前后的错误肯定率。独立于主推荐和P4候选。</p></section>
+                <section class="paper-block">
+                  <h4>研究背景</h4>
+                  <p class="paper-block__note">由原简报的核心问题、选取理由和相关性整理，不替代原文背景综述。</p>
+                  <p>视频理解模型可能把语义相近的片段当作同一事件，即使动作、发生顺序或场景切换实际上不同。平均问答准确率难以揭示这种错误，对压缩模型尤其如此，因为稀有转场可能被当作冗余合并。VidHalluc构造成对的易混视频与针对性问题，使空间显著性之外的时间证据也能被单独评估。</p>
+                </section>
+                <section class="paper-block"><h4>核心问题</h4><p>如何区分模型真正识别动作和顺序，还是依据相似外观回答。压缩前后若均答错，不能把无损均分解释成保留了时间证据。
+对当前主题的关键意义在于：原始应用领域：视频动作与时间幻觉评估。可迁移模块或训练目标：成对反例和分维度评估，可选显著性重加权对照。对应在研问题：检验短前兆被删后模型是否仍错误肯定。预期计算和显存影响：评估本身不降显存，DINOv2分支增加推理开销。主要失效条件或数据风险：可见变化与物理风险不一一对应，标注必须按事件而非外观。最小验证实验：从同炮片段生成保留、删去、打乱前兆的配对样本，比较全量与压缩的误报和顺序辨别率。</p></section>
+                <section class="paper-block paper-block--method">
+                  <h4>方法与关键创新</h4>
+                  <p>正式基准围绕动作、时间顺序、场景转场构造易混视频对。DINO-HEAL在推理期用DINOv2空间显著性重加权视觉特征，无需重新训练语言模型。该机制可作为视觉证据对照，但并非直接建立时间因果推理，也不是Token删减算法。
+阅读时需要把方法设计与主要结果一起看：正式摘要与正文确认5002段视频及三个评估维度。本轮核验摘要、基准定义与方法，摘要3.02%的聚合提升未逐表重算，因此不将它写作统一百分点或全部骨干的保证。</p>
+                </section>
+                <section class="paper-block"><h4>实验结果</h4><p>正式摘要与正文确认5002段视频及三个评估维度。本轮核验摘要、基准定义与方法，摘要3.02%的聚合提升未逐表重算，因此不将它写作统一百分点或全部骨干的保证。</p></section>
+                <section class="paper-block"><h4>局限性</h4><p>空间显著性未必保留低对比度的短前兆。额外视觉编码器增加推理计算，不能称免费压缩。公开视频问题与物理诊断分布不同，迁移需重做标签。项目链接仅核可达，未复现。</p></section>
+                <section class="paper-block"><h4>总结</h4><p>把成对时间反例纳入压缩评估，而非只优化通用均分。</p></section>
+                <section class="paper-block"><h4>研究相关性与启发</h4><p>原始应用领域：视频动作与时间幻觉评估。可迁移模块或训练目标：成对反例和分维度评估，可选显著性重加权对照。对应在研问题：检验短前兆被删后模型是否仍错误肯定。预期计算和显存影响：评估本身不降显存，DINOv2分支增加推理开销。主要失效条件或数据风险：可见变化与物理风险不一一对应，标注必须按事件而非外观。最小验证实验：从同炮片段生成保留、删去、打乱前兆的配对样本，比较全量与压缩的误报和顺序辨别率。</p></section>
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+      <section class="panel" id="section-2">
+        <div class="panel__head">
+          <h2>P1 本轮空缺判断</h2>
+        </div>
+        <article class="paper paper--note">
+          <div class="paper__header">
+            <div>
+              <p class="paper__section">P1 本轮空缺判断</p>
+              <h3>本轮空缺判断</h3>
+            </div>
+          </div>
+          <p>本轮空缺判断：独立滚动KV候选1篇，只解决规则模型流式执行。真实Δt、异步多通道、百万长度统一骨干完整目标仍空缺。已扩展CDE/ODE、SSM、Mamba、长上下文、多速率与流式机制，ManiDF已召回但本轮未完成全文迁移核验。</p>
+        </article>
+      </section>
+      <section class="panel" id="section-3">
+        <div class="panel__head">
+          <h2>P2 本轮空缺判断</h2>
+        </div>
+        <article class="paper paper--note">
+          <div class="paper__header">
+            <div>
+              <p class="paper__section">P2 本轮空缺判断</p>
+              <h3>本轮空缺判断</h3>
+            </div>
+          </div>
+          <p>本轮空缺判断：独立RGB Anchors候选1篇，可迁移时间条件和慢快残差。事件仍分箱，属性开放监督与缺模态完整目标未证。已扩展事件流、神经形态、质量门控、属性、缺模态与跨模态对齐。FlashVLA与Tartan*已召回，尚未完成属性模块迁移审计，不凑数。</p>
+        </article>
+      </section>
+      <section class="panel" id="section-4">
+        <div class="panel__head">
+          <h2>P3 本轮空缺判断</h2>
+        </div>
+        <article class="paper paper--note">
+          <div class="paper__header">
+            <div>
+              <p class="paper__section">P3 本轮空缺判断</p>
+              <h3>本轮空缺判断</h3>
+            </div>
+          </div>
+          <p>本轮空缺判断：独立候选0篇。扩展覆盖图像传感器、诊断预警、医疗、遥感、工业和跨装置机制。SAFE为主推荐通用缺模态方法，不复计候选，RGB Anchors是深度且归P2，不冒充破裂预警。未核到同时有外部数值时序查询局部可见光证据、因果提前量和跨装置测试的完整方法。直接聚变AI合格增量本轮空缺，物理模拟不冒充AI方法。</p>
+        </article>
+      </section>
+      <section class="panel" id="section-5">
+        <div class="panel__head">
+          <h2>P4 本轮空缺判断</h2>
+        </div>
+        <article class="paper paper--note">
+          <div class="paper__header">
+            <div>
+              <p class="paper__section">P4 本轮空缺判断</p>
+              <h3>本轮空缺判断</h3>
+            </div>
+          </div>
+          <p>本轮空缺判断：独立FraCT候选1篇，覆盖与合并有价值，但自适应预算、动态恢复、跨采样率与短前兆召回完整目标仍空缺。已扩展查询选择、合并、压缩、回收与信息保留。OmniPack原始摘要仍为2026年8月4日v1，默认main为195da6d2d93dbafb9d3f1af49770513e2369c90d，与上轮一致。其他分支、Releases与新实验未全面审计，不重复推荐。</p>
+        </article>
+      </section>
+      <section class="panel" id="section-6">
+        <div class="panel__head">
+          <h2>主推荐 · 多传感器自监督</h2>
+        </div>
+        <article class="paper-card" id="paper-1" data-paper-card data-top-pick="true">
+          <div class="paper-card__rank">01</div>
+          <div class="paper-card__body">
+            <div class="paper__header">
+              <div>
+              <p class="paper__section">主推荐 · 多传感器自监督</p>
+              <h3>FAIRER：双证据一致的时序对比学习负例纠偏</h3>
+              <p class="paper__subtitle">FAIRER: False-Negative Mining with Representation-based Classifiers and Raw-signal Priors for Multi-sensor Time Series Contrastive Learning</p>
+              </div>
+              <div class="paper__meta">
+                <span class="chip">Wed, 9 Dec 2026 15:39:30 UTC，arXiv v1，近期回看，非当日新增</span>
+                <span class="chip chip--accent">conditional</span>
+              </div>
+            </div>
+            <p class="paper-card__summary">近期回看，非当日新增。用表征分类器与独立信号统计共同筛选假负例，直接触及多诊断对比学习的错误监督。相关性高，创新在双证据约束，工程上只改训练损失，证据来自原始全文与附录。首次归档，不以仓库名推断AAAI正式接收。</p>
+            <div class="paper__grid">
+              <div>
+                <h4>作者 / 机构</h4>
+                <p>Mengyu Huang、Selpi</p>
+                <p class="muted">查尔姆斯理工大学，哥德堡大学</p>
+              </div>
+              <div>
+                <h4>原始链接</h4>
+                <p class="link-row">
+<a href="https://arxiv.org/abs/2612.15171" target="_blank" rel="noreferrer">论文</a><a href="https://arxiv.org/pdf/2612.15171" target="_blank" rel="noreferrer">PDF</a><a href="https://github.com/HuangMengyu/FAIRER_AAAI2027" target="_blank" rel="noreferrer">项目页</a><a href="https://arxiv.org/html/2612.15171" target="_blank" rel="noreferrer">图源</a>                </p>
+              </div>
+            </div>
+            <details class="paper__details" open>
+              <summary>展开详情</summary>
+              <div class="paper__details-body">
+                <section class="paper-block"><h4>选取理由</h4><p>近期回看，非当日新增。用表征分类器与独立信号统计共同筛选假负例，直接触及多诊断对比学习的错误监督。相关性高，创新在双证据约束，工程上只改训练损失，证据来自原始全文与附录。首次归档，不以仓库名推断AAAI正式接收。</p></section>
+                <section class="paper-block">
+                  <h4>研究背景</h4>
+                  <p class="paper-block__note">由原简报的核心问题、选取理由和相关性整理，不替代原文背景综述。</p>
+                  <p>多传感器自监督学习常把来自不同窗口或不同样本的信号一律当作负例。重复出现的生理状态或设备工况可能因此被错误推远。仅用当前嵌入相似度会受到训练漂移影响，仅靠统计先验也可能混淆形似而语义不同的片段。FAIRER把两类证据分开构造，再保守地要求一致，而非尽可能多地吸引候选。</p>
+                </section>
+                <section class="paper-block"><h4>核心问题</h4><p>如何同时处理时间、传感器内和传感器间对比目标中的假负例，并限制误把真负例当正例的风险。这里解决训练对构造，不直接解决异步采样或在线预测。
+对当前主题的关键意义在于：原始应用领域：睡眠分期与可穿戴活动识别。可迁移模块或训练目标：统计GMM和表征分类器的一致筛选。对应在研问题：诊断跨通道对比学习中的重复工况假负例。预期计算和显存影响：推理可移除训练分支，但训练增加配对与分类计算，显存需实测。主要失效条件或数据风险：相似幅值不等于相同物理状态，须按炮分组避免身份捷径。最小验证实验：固定时序编码器，只替换负例处理，对比无纠偏、表征单证据、双证据，按炮划分并记录宏F1与误吸引率。</p></section>
+                <section class="paper-block paper-block--method">
+                  <h4>方法与关键创新</h4>
+                  <figure class="method-figure">
+                    <img src="../assets/figures/ef25b5455174252b.png" alt="Figure 2: Overview of the proposed FAIRER framework. The prior branch extracts raw-signal statistics and fits prior-based Gaussian Mixture Models (GMM) on prior similarities before training, while the representation branch trains module-specific binary classifiers based on pseudo-labelled training pairs during training. Candidate negatives are selected as false negatives only when both the GMM probabilities and classifier predictions agree.">
+                    <figcaption>Figure 2: Overview of the proposed FAIRER framework. The prior branch extracts raw-signal statistics and fits prior-based Gaussian Mixture Models (GMM) on prior similarities before...</figcaption>
+                  </figure>
+                  <p>每个对比模块训练自己的二层MLP分类器，使用锚点与正例共同定义候选伪标签。训练前由原始信号统计构造GMM先验，只有分类器与先验决策一致才吸引该负例。预热后启用筛选，三种对比目标可共同使用。
+阅读时需要把方法设计与主要结果一起看：表2的SleepEDFx、UCI-HAR、PAMAP2准确率为71.92%、89.80%、67.43%，对应自身基线68.06%、87.77%、59.52%。SleepEDFx仍低于充分监督73.06%。表3先验准备仅18秒，但表11每轮二分类训练与筛选分别额外17.26%和48.63%，不能把先验便宜写成总训练便宜。</p>
+                </section>
+                <section class="paper-block"><h4>实验结果</h4><p>表2的SleepEDFx、UCI-HAR、PAMAP2准确率为71.92%、89.80%、67.43%，对应自身基线68.06%、87.77%、59.52%。SleepEDFx仍低于充分监督73.06%。表3先验准备仅18秒，但表11每轮二分类训练与筛选分别额外17.26%和48.63%，不能把先验便宜写成总训练便宜。</p></section>
+                <section class="paper-block"><h4>局限性</h4><p>主表PAMAP2仅三种子且方差大，附录十种子收益不同，不能混报。SleepEDFx表6误吸引率仍高，双证据不是正确语义保证。统计先验可能捕获装置幅值或病人身份。代码链接可达性另核，未复现，未核正式venue。</p></section>
+                <section class="paper-block"><h4>总结</h4><p>优先验证保守负例纠偏，同时报告误吸引率与训练开销。</p></section>
+                <section class="paper-block"><h4>研究相关性与启发</h4><p>原始应用领域：睡眠分期与可穿戴活动识别。可迁移模块或训练目标：统计GMM和表征分类器的一致筛选。对应在研问题：诊断跨通道对比学习中的重复工况假负例。预期计算和显存影响：推理可移除训练分支，但训练增加配对与分类计算，显存需实测。主要失效条件或数据风险：相似幅值不等于相同物理状态，须按炮分组避免身份捷径。最小验证实验：固定时序编码器，只替换负例处理，对比无纠偏、表征单证据、双证据，按炮划分并记录宏F1与误吸引率。</p></section>
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+      <section class="panel" id="section-7">
+        <div class="panel__head">
+          <h2>主推荐 · 时序建模</h2>
+        </div>
+        <article class="paper-card" id="paper-3" data-paper-card data-top-pick="true">
+          <div class="paper-card__rank">01</div>
+          <div class="paper-card__body">
+            <div class="paper__header">
+              <div>
+              <p class="paper__section">主推荐 · 时序建模</p>
+              <h3>HeteroMix：按窗口与通道融合时间和频谱预测</h3>
+              <p class="paper__subtitle">HeteroMix: Dominance-Aware Time-Frequency Fusion for Heterogeneous Multivariate Time Series Forecasting</p>
+              </div>
+              <div class="paper__meta">
+                <span class="chip">Wed, 9 Dec 2026 02:33:16 UTC，arXiv v1，近期回看，非当日新增</span>
+                <span class="chip chip--accent">conditional</span>
+              </div>
+            </div>
+            <p class="paper-card__summary">近期回看，非当日新增。适合检查同一诊断通道在趋势和周期主导状态间切换的建模假设。相关性高，可作为简单可落地双分支基线，证据含原始全文及受控合成设计。规则采样边界明确，不包装成不规则统一模型。</p>
+            <div class="paper__grid">
+              <div>
+                <h4>作者 / 机构</h4>
+                <p>Furong Peng、Zhaotong Meng、Enshuang Wang、Xuan Lu</p>
+                <p class="muted">山西大学</p>
+              </div>
+              <div>
+                <h4>原始链接</h4>
+                <p class="link-row">
+<a href="https://arxiv.org/abs/2612.14203" target="_blank" rel="noreferrer">论文</a><a href="https://arxiv.org/pdf/2612.14203" target="_blank" rel="noreferrer">PDF</a><a href="https://arxiv.org/html/2612.14203" target="_blank" rel="noreferrer">图源</a>                </p>
+              </div>
+            </div>
+            <details class="paper__details" open>
+              <summary>展开详情</summary>
+              <div class="paper__details-body">
+                <section class="paper-block"><h4>选取理由</h4><p>近期回看，非当日新增。适合检查同一诊断通道在趋势和周期主导状态间切换的建模假设。相关性高，可作为简单可落地双分支基线，证据含原始全文及受控合成设计。规则采样边界明确，不包装成不规则统一模型。</p></section>
+                <section class="paper-block">
+                  <h4>研究背景</h4>
+                  <p class="paper-block__note">由原简报的核心问题、选取理由和相关性整理，不替代原文背景综述。</p>
+                  <p>不同诊断通道可能具有不同的周期强度，同一通道也会随工况从平稳振荡转向突变。全局固定时间与频率融合权重难以适应这种异质性。HeteroMix分别学习局部时间变化与周期结构，再按窗口和通道调整两路预测权重。其价值在于可检验的路由假设，而非为所有时序增加复杂骨干。</p>
+                </section>
+                <section class="paper-block"><h4>核心问题</h4><p>如何在窗口和通道层面混合趋势与周期专家，避免用同一固定权重覆盖所有状态。方法输入仍是规则窗口，尚不表达真实缺失时间。
+对当前主题的关键意义在于：原始应用领域：规则多变量预测与交通预测。可迁移模块或训练目标：逐窗口逐通道时间频率软融合。对应在研问题：区分周期主导和短期突变诊断。预期计算和显存影响：两专家同时运行，通常增加计算和激活，不能把软权重写成剪枝。主要失效条件或数据风险：短暂前兆可能被周期分支平滑，重采样可能泄漏。最小验证实验：固定相同编码维度，对比单分支、固定融合、动态融合与打乱门控，额外测试短脉冲召回。</p></section>
+                <section class="paper-block paper-block--method">
+                  <h4>方法与关键创新</h4>
+                  <figure class="method-figure">
+                    <img src="../assets/figures/457cca22a9389b6e.png" alt="Figure 2: HeteroMix architecture. HTPModule (Hierarchical Temporal Patch Module) extracts and fuses temporal patches at multiple scales. HFPModule (Heterogeneous Frequency–Phase Module) processes complex Fourier features. RevIN/iRevIN denote reversible instance normalization and its inverse; FFT/IFFT denote the forward and inverse fast Fourier transforms. PeriodicityNet combines autocorrelation, peak-power, and spectral-entropy cues into the channel-wise gate π \pi , which weights the spectral forecast">
+                    <figcaption>Figure 2: HeteroMix architecture. HTPModule (Hierarchical Temporal Patch Module) extracts and fuses temporal patches at multiple scales. HFPModule (Heterogeneous Frequency–Phase Mo...</figcaption>
+                  </figure>
+                  <p>TemporalMixer用多尺度patch捕获时间变化，SpectralMixer处理频谱结构，PeriodicityNet输出逐样本逐通道门控。两路分别预测后加权，辅以分支损失。受控合成中比较全局固定权重及打乱门控，使用独立开发与最终评估种子。
+阅读时需要把方法设计与主要结果一起看：长预测附表四个数据集平均MSE和MAE领先，但Weather平均MSE0.244仅并列，MAE0.272劣于TimeMosaic0.267。ETTh1平均MAE0.524劣于PatchTST0.521。主基准多为固定种子点估计，没有跨种子显著性证据。</p>
+                </section>
+                <section class="paper-block"><h4>实验结果</h4><p>长预测附表四个数据集平均MSE和MAE领先，但Weather平均MSE0.244仅并列，MAE0.272劣于TimeMosaic0.267。ETTh1平均MAE0.524劣于PatchTST0.521。主基准多为固定种子点估计，没有跨种子显著性证据。</p></section>
+                <section class="paper-block"><h4>局限性</h4><p>时间专家和频谱专家都执行，门控不是省算路由。FFT依赖规则采样，对缺失、采样率漂移和短前兆的影响待检验。合成门控对照不自动证明真实通道因果解释。未核专用仓库和峰值显存，不声称开源或高效。</p></section>
+                <section class="paper-block"><h4>总结</h4><p>先判断动态权重是否优于验证集拟合的固定融合，再讨论增加复杂度。</p></section>
+                <section class="paper-block"><h4>研究相关性与启发</h4><p>原始应用领域：规则多变量预测与交通预测。可迁移模块或训练目标：逐窗口逐通道时间频率软融合。对应在研问题：区分周期主导和短期突变诊断。预期计算和显存影响：两专家同时运行，通常增加计算和激活，不能把软权重写成剪枝。主要失效条件或数据风险：短暂前兆可能被周期分支平滑，重采样可能泄漏。最小验证实验：固定相同编码维度，对比单分支、固定融合、动态融合与打乱门控，额外测试短脉冲召回。</p></section>
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+      <section class="panel" id="section-8">
+        <div class="panel__head">
+          <h2>主推荐 · 缺模态融合</h2>
+        </div>
+        <article class="paper-card" id="paper-2" data-paper-card data-top-pick="true">
+          <div class="paper-card__rank">01</div>
+          <div class="paper-card__body">
+            <div class="paper__header">
+              <div>
+              <p class="paper__section">主推荐 · 缺模态融合</p>
+              <h3>SAFE：共享预测锚点与可靠私有残差</h3>
+              <p class="paper__subtitle">SAFE: A Shared-Anchored Framework with Reliable Residual Correction for Incomplete Multimodal Learning</p>
+              </div>
+              <div class="paper__meta">
+                <span class="chip">Wed, 9 Dec 2026 09:29:47 UTC，arXiv v1，近期回看，非当日新增</span>
+                <span class="chip chip--accent">conditional</span>
+              </div>
+            </div>
+            <p class="paper-card__summary">近期回看，非当日新增。缺失时只补可迁移共享表示，避免猜测不存在的私有证据，适合建立诊断缺模态基线。相关性高，机制清晰，双编码与两阶段训练有成本。原始全文覆盖分割和分类，不作为已解决聚变预警的证明。</p>
+            <div class="paper__grid">
+              <div>
+                <h4>作者 / 机构</h4>
+                <p>Jiange Wang、Xueqing Yu、Zihan Xu、Yinan Luo、Canran Cui、Tingting Jiang</p>
+                <p class="muted">北京大学，中国人民大学附属中学</p>
+              </div>
+              <div>
+                <h4>原始链接</h4>
+                <p class="link-row">
+<a href="https://arxiv.org/abs/2612.14638" target="_blank" rel="noreferrer">论文</a><a href="https://arxiv.org/pdf/2612.14638" target="_blank" rel="noreferrer">PDF</a><a href="https://arxiv.org/html/2612.14638" target="_blank" rel="noreferrer">图源</a>                </p>
+              </div>
+            </div>
+            <details class="paper__details" open>
+              <summary>展开详情</summary>
+              <div class="paper__details-body">
+                <section class="paper-block"><h4>选取理由</h4><p>近期回看，非当日新增。缺失时只补可迁移共享表示，避免猜测不存在的私有证据，适合建立诊断缺模态基线。相关性高，机制清晰，双编码与两阶段训练有成本。原始全文覆盖分割和分类，不作为已解决聚变预警的证明。</p></section>
+                <section class="paper-block">
+                  <h4>研究背景</h4>
+                  <p class="paper-block__note">由原简报的核心问题、选取理由和相关性整理，不替代原文背景综述。</p>
+                  <p>多模态缺失有两种常见处理方式，一种重建缺失输入，可能生成看似合理却不属于当前样本的证据。另一种强制所有模态表示完全一致，可能损失互补信息。SAFE给共享和私有分支不同预测职责，使共享部分提供稳定基线，私有部分仅在可观测且可靠时修正预测。
+从本日报的选取理由看，近期回看，非当日新增。缺失时只补可迁移共享表示，避免猜测不存在的私有证据，适合建立诊断缺模态基线。相关性高，机制清晰，双编码与两阶段训练有成本。原始全文覆盖分割和分类，不作为已解决聚变预警的证明。</p>
+                </section>
+                <section class="paper-block"><h4>核心问题</h4><p>在不同非空模态组合下，如何保持稳定预测，同时利用仍可获得的特有信息，避免为缺失模态虚构私有信号。
+对当前主题的关键意义在于：原始应用领域：MRI分割、情感与音视数字分类。可迁移模块或训练目标：共享补全和观测私有残差门控。对应在研问题：诊断掉线时保持稳定预测，但不复计P3独立候选。预期计算和显存影响：双编码可能提高峰值显存，需要与同参数基线比较。主要失效条件或数据风险：共享信息不足、缺失模式与标签相关时可能失效。最小验证实验：固定同一编码器预算，对比拼接、共享补全、可靠残差，做整通道和连续掉线，并按炮评估提前量及误报。</p></section>
+                <section class="paper-block paper-block--method">
+                  <h4>方法与关键创新</h4>
+                  <figure class="method-figure">
+                    <img src="../assets/figures/18a7850c24eb3a52.png" alt="Figure 2: Framework overview of SAFE under incomplete modalities, illustrated with Modality 1 missing. The missing shared representation is estimated and aggregated into 𝐟 sh \mathbf{f}^{\mathrm{sh}} to produce the prediction anchor 𝐳 sh \mathbf{z}^{\mathrm{sh}} , while available modality-specific predictions 𝐳 k \mathbf{z}^{k} are selectively incorporated as residual corrections with reliability scores g k g^{k} .">
+                    <figcaption>Figure 2: Framework overview of SAFE under incomplete modalities, illustrated with Modality 1 missing. The missing shared representation is estimated and aggregated into 𝐟 sh \math...</figcaption>
+                  </figure>
+                  <p>先预训练各单模态网络，再初始化共享和私有编码器。共享表示对齐并补全，形成预测锚点。实际观测模态的私有预测经过共享引导门控，作为残差加入，可靠性约束限制有害修正。两阶段都随机丢模态。
+阅读时需要把方法设计与主要结果一起看：BraTS2020为219/50/100受试者切分，15种非空组合平均WT/TC/ET Dice为87.71/79.90/62.91%。CMU-MOSI七组合平均准确率67.28%，SimMLM为65.67%，八种子配对检验p=0.0078。没有把MRI结果当成时序或装置间泛化证据。</p>
+                </section>
+                <section class="paper-block"><h4>实验结果</h4><p>BraTS2020为219/50/100受试者切分，15种非空组合平均WT/TC/ET Dice为87.71/79.90/62.91%。CMU-MOSI七组合平均准确率67.28%，SimMLM为65.67%，八种子配对检验p=0.0078。没有把MRI结果当成时序或装置间泛化证据。</p></section>
+                <section class="paper-block"><h4>局限性</h4><p>单Ascend910B实验，不等于低成本部署。共享和私有双编码、单模态预训练均应计入成本。可靠性门控不等于概率校准，不支持所有模态同时缺失。未核专用源码，不声称开源，全部未复现。</p></section>
+                <section class="paper-block"><h4>总结</h4><p>把共享锚点作为缺模态基线，再单测私有修正是否真正降低误报。</p></section>
+                <section class="paper-block"><h4>研究相关性与启发</h4><p>原始应用领域：MRI分割、情感与音视数字分类。可迁移模块或训练目标：共享补全和观测私有残差门控。对应在研问题：诊断掉线时保持稳定预测，但不复计P3独立候选。预期计算和显存影响：双编码可能提高峰值显存，需要与同参数基线比较。主要失效条件或数据风险：共享信息不足、缺失模式与标签相关时可能失效。最小验证实验：固定同一编码器预算，对比拼接、共享补全、可靠残差，做整通道和连续掉线，并按炮评估提前量及误报。</p></section>
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+      <section class="panel" id="section-9">
+        <div class="panel__head">
+          <h2>在研课题 P1 · 流式缓存</h2>
+        </div>
+        <article class="paper-card" id="paper-4" data-paper-card data-top-pick="false">
+          <div class="paper-card__rank">01</div>
+          <div class="paper-card__body">
+            <div class="paper__header">
+              <div>
+              <p class="paper__section">在研课题 P1 · 流式缓存</p>
+              <h3>滚动KV缓存：以有界陈旧换取流式预测加速</h3>
+              <p class="paper__subtitle">Rolling KV Caches for Efficient Streaming Inference of Time-Series Foundation Models</p>
+              </div>
+              <div class="paper__meta">
+                <span class="chip">Wed, 9 Dec 2026 03:20:20 UTC，arXiv v1，近期回看，非当日新增</span>
+                <span class="chip chip--accent">conditional</span>
+              </div>
+            </div>
+            <p class="paper-card__summary">P1，近期回看，非当日新增。匹配度高，机制可迁移性高，工程可行性中等，需要逐骨干改缓存。证据质量为全文、九checkpoint与计时协议，近期进展为首次课题映射。环形缓存和定期刷新直接回应重复滑窗开销，但不是百万长度或真实Δt统一模型。</p>
+            <div class="paper__grid">
+              <div>
+                <h4>作者 / 机构</h4>
+                <p>Xiaojian Zhang、Shaoxu Song、Jianmin Wang</p>
+                <p class="muted">清华大学</p>
+              </div>
+              <div>
+                <h4>原始链接</h4>
+                <p class="link-row">
+<a href="https://arxiv.org/abs/2612.14237" target="_blank" rel="noreferrer">论文</a><a href="https://arxiv.org/pdf/2612.14237" target="_blank" rel="noreferrer">PDF</a><a href="https://github.com/LittleHealth/rolling-kv" target="_blank" rel="noreferrer">项目页</a><a href="https://arxiv.org/html/2612.14237" target="_blank" rel="noreferrer">图源</a>                </p>
+              </div>
+            </div>
+            <details class="paper__details" >
+              <summary>展开详情</summary>
+              <div class="paper__details-body">
+                <section class="paper-block"><h4>选取理由</h4><p>P1，近期回看，非当日新增。匹配度高，机制可迁移性高，工程可行性中等，需要逐骨干改缓存。证据质量为全文、九checkpoint与计时协议，近期进展为首次课题映射。环形缓存和定期刷新直接回应重复滑窗开销，但不是百万长度或真实Δt统一模型。</p></section>
+                <section class="paper-block">
+                  <h4>研究背景</h4>
+                  <p class="paper-block__note">由原简报的核心问题、选取理由和相关性整理，不替代原文背景综述。</p>
+                  <p>在线时序基础模型每来一个patch就整体滑动窗口，简单重算重复处理大量历史。语言模型的只追加缓存不能直接处理左端淘汰，因为幸存状态仍编码了旧上下文。本文把这种偏差当成有限复用误差，使用缓存周期和刷新明确控制计算与误差之间的交换。
+从本日报的选取理由看，P1，近期回看，非当日新增。匹配度高，机制可迁移性高，工程可行性中等，需要逐骨干改缓存。证据质量为全文、九checkpoint与计时协议，近期进展为首次课题映射。环形缓存和定期刷新直接回应重复滑窗开销，但不是百万长度或真实Δt统一模型。</p>
+                </section>
+                <section class="paper-block"><h4>核心问题</h4><p>在每次左端淘汰与右端新增后，如何复用旧KV而不把它当作精确缓存，以及如何为有截止时间的流式系统选择刷新频率。
+对当前主题的关键意义在于：原始应用领域：规则时序基础模型在线预测。可迁移模块或训练目标：环形KV、最大复用龄与周期刷新。对应在研问题：减少高频滑窗的重复历史编码。预期计算和显存影响：固定保留长度下缓存容量有界，完整刷新仍有大峰值延迟，显存按窗口增长。主要失效条件或数据风险：突变与采样漂移可能放大陈旧误差，刷新时可能错过前兆。最小验证实验：固定一个基础模型，扫R为1/4/16，叠加突变和采样率变更，记录平均、最大时延、显存和短前兆召回。</p></section>
+                <section class="paper-block paper-block--method">
+                  <h4>方法与关键创新</h4>
+                  <figure class="method-figure">
+                    <img src="../assets/figures/1957f8b1bff990da.png" alt="Figure 12. Cache deviation over a complete 512-patch window turnover. The heatmaps show the relative ℓ 2 \ell_{2} difference from full recomputation for position-aligned keys (left) and values (right). Rows give the number of fast updates since the refresh. Columns follow the 20 layers. The separate forecast column compares the two outputs on the same window. Heatmaps place cache age on the vertical axis and layer depth on the horizontal axis. The largest value differences occur in intermediate layers. The forecast differs less than those internal states.">
+                    <figcaption>Figure 12. Cache deviation over a complete 512-patch window turnover. The heatmaps show the relative ℓ 2 \ell_{2} difference from full recomputation for position-aligned keys (left...</figcaption>
+                  </figure>
+                  <p>每层KV存入环形缓冲区，快更新只编码新patch并淘汰最旧槽位。每R次完整刷新，分别分析幸存状态上下文变化和新patch读取陈旧KV两种误差。条件性有限复用界用于指导校准，不是所有工况的无条件误差保证。
+阅读时需要把方法设计与主要结果一起看：九checkpoint七数据集固定周期速度1.4至5.2倍，跨数据集中位误差变化小于6%，其中四checkpoint小于1%。默认batch1、40GB A100，计时含刷新。Solar64流R128刷新871.42ms，刷新占0.78%请求却占35.0%更新耗时，99分位13.25ms并未覆盖最慢刷新。</p>
+                </section>
+                <section class="paper-block"><h4>实验结果</h4><p>九checkpoint七数据集固定周期速度1.4至5.2倍，跨数据集中位误差变化小于6%，其中四checkpoint小于1%。默认batch1、40GB A100，计时含刷新。Solar64流R128刷新871.42ms，刷新占0.78%请求却占35.0%更新耗时，99分位13.25ms并未覆盖最慢刷新。</p></section>
+                <section class="paper-block"><h4>局限性</h4><p>测试历史最长24576原始点，不能推断百万长度。平均速度不满足每次请求硬截止。缓存容量随保留窗口增长，未证明训练显存下降或异步通道能力。逐序列上下文刷新选择需验证集校准，不能用测试最优策略代替在线政策。</p></section>
+                <section class="paper-block"><h4>总结</h4><p>可作为P1在线执行层替换，但不代替不规则时间骨干。</p></section>
+                <section class="paper-block"><h4>研究相关性与启发</h4><p>原始应用领域：规则时序基础模型在线预测。可迁移模块或训练目标：环形KV、最大复用龄与周期刷新。对应在研问题：减少高频滑窗的重复历史编码。预期计算和显存影响：固定保留长度下缓存容量有界，完整刷新仍有大峰值延迟，显存按窗口增长。主要失效条件或数据风险：突变与采样漂移可能放大陈旧误差，刷新时可能错过前兆。最小验证实验：固定一个基础模型，扫R为1/4/16，叠加突变和采样率变更，记录平均、最大时延、显存和短前兆召回。</p></section>
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+      <section class="panel" id="section-10">
+        <div class="panel__head">
+          <h2>在研课题 P2 · RGB-Event融合</h2>
+        </div>
+        <article class="paper-card" id="paper-5" data-paper-card data-top-pick="false">
+          <div class="paper-card__rank">01</div>
+          <div class="paper-card__body">
+            <div class="paper__header">
+              <div>
+              <p class="paper__section">在研课题 P2 · RGB-Event融合</p>
+              <h3>RGB锚点与事件更新：慢快路径维护几何状态</h3>
+              <p class="paper__subtitle">RGB Anchors, Event Updates: High-Rate Streaming Metric Depth with Geometry Foundation Models</p>
+              </div>
+              <div class="paper__meta">
+                <span class="chip">Wed, 9 Dec 2026 02:42:08 UTC，arXiv v1，近期回看，非当日新增</span>
+                <span class="chip chip--accent">conditional</span>
+              </div>
+            </div>
+            <p class="paper-card__summary">P2，近期回看，非当日新增。匹配度中高，慢快路径与真实时间条件可迁移，工程可行性中等。证据质量为原始全文三数据集及实测，不含属性任务验证。近期进展为首次映射。可局部替换TriPro融合层，但事件分箱和硬支持清除仍需改造。</p>
+            <div class="paper__grid">
+              <div>
+                <h4>作者 / 机构</h4>
+                <p>Tianbo Liu、Tao Wan、Muxin Liu、Xiaojun Qi</p>
+                <p class="muted">香港大学，南方科技大学</p>
+              </div>
+              <div>
+                <h4>原始链接</h4>
+                <p class="link-row">
+<a href="https://arxiv.org/abs/2612.14208" target="_blank" rel="noreferrer">论文</a><a href="https://arxiv.org/pdf/2612.14208" target="_blank" rel="noreferrer">PDF</a><a href="https://arxiv.org/html/2612.14208" target="_blank" rel="noreferrer">图源</a>                </p>
+              </div>
+            </div>
+            <details class="paper__details" >
+              <summary>展开详情</summary>
+              <div class="paper__details-body">
+                <section class="paper-block"><h4>选取理由</h4><p>P2，近期回看，非当日新增。匹配度中高，慢快路径与真实时间条件可迁移，工程可行性中等。证据质量为原始全文三数据集及实测，不含属性任务验证。近期进展为首次映射。可局部替换TriPro融合层，但事件分箱和硬支持清除仍需改造。</p></section>
+                <section class="paper-block">
+                  <h4>研究背景</h4>
+                  <p class="paper-block__note">由原简报的核心问题、选取理由和相关性整理，不替代原文背景综述。</p>
+                  <p>RGB预训练提供稳定外观与几何，但逐帧重复运行大编码器限制更新频率。事件可填补帧间变化，却不应独立重建所有静态知识。该研究保留RGB基础路径作为锚点，通过小型递归事件路径维护同一表示，使空间校正与帧间更新共用解码接口。
+从本日报的选取理由看，P2，近期回看，非当日新增。匹配度中高，慢快路径与真实时间条件可迁移，工程可行性中等。证据质量为原始全文三数据集及实测，不含属性任务验证。近期进展为首次映射。可局部替换TriPro融合层，但事件分箱和硬支持清除仍需改造。</p>
+                </section>
+                <section class="paper-block"><h4>核心问题</h4><p>如何在低频RGB锚点之间因果更新，并在光照和模糊下补充可靠事件证据，同时避免每次事件查询都运行RGB大模型。
+对当前主题的关键意义在于：原始应用领域：驾驶、机器人与室内RGB事件深度。可迁移模块或训练目标：慢RGB锚点加带真实时间的递归事件残差和跨速率一致损失。对应在研问题：TriPro中不同步与模糊时的可靠跨模态增量。预期计算和显存影响：RGB303M编码器仅锚点执行，快路径约11.2M仍含解码，属性头须重新计时。主要失效条件或数据风险：硬清除会损伤静态衣物属性，事件空包不代表属性消失，教师不能用于推理。最小验证实验：冻结TriPro两模态编码器，只把融合换为锚点残差，对比有无时间条件，做时偏、暗光、事件掉线，记录属性宏F1与校准误差。</p></section>
+                <section class="paper-block paper-block--method">
+                  <h4>方法与关键创新</h4>
+                  <figure class="method-figure">
+                    <img src="../assets/figures/9513f1cd29cf9cfb.png" alt="Figure 2 : SlowPath constructs RGB geometry anchors with event-conditioned corrections; FastPath evolves their decoder inputs between keyframes. Both paths share the metric decoder and fusion weights.">
+                    <figcaption>Figure 2 : SlowPath constructs RGB geometry anchors with event-conditioned corrections; FastPath evolves their decoder inputs between keyframes. Both paths share the metric decoder...</figcaption>
+                  </figure>
+                  <p>SlowPath用门控事件残差校正RGB多尺度状态，FastPath以ConvGRU更新粗尺度记忆并写入细尺度残差。输入50ms上下文分三箱，加上上次查询以来的区间箱，保留极性，显式编码Δt与锚点年龄。训练用未来端点RGB教师监督学生到该端点的状态，推理学生只见历史锚点和当前事件。
+阅读时需要把方法设计与主要结果一起看：联合模型DSEC/M3ED/EventKitchen AbsRel为0.0800/0.1685/0.0532。DSEC H2保持RGB锚点两区间，1/10间隔更新AbsRel0.0867，Hold-last0.1429。4090 TensorRT FP32慢路径33.45ms、快路径12.94ms，包含共享解码与深度头，排除I/O。</p>
+                </section>
+                <section class="paper-block"><h4>实验结果</h4><p>联合模型DSEC/M3ED/EventKitchen AbsRel为0.0800/0.1685/0.0532。DSEC H2保持RGB锚点两区间，1/10间隔更新AbsRel0.0867，Hold-last0.1429。4090 TensorRT FP32慢路径33.45ms、快路径12.94ms，包含共享解码与深度头，排除I/O。</p></section>
+                <section class="paper-block"><h4>局限性</h4><p>不是逐事件原生异步编码，也不是属性识别。12.94ms计算超过10ms查询间隔，不能据展示日程声称100Hz实时。新相机只有定性迁移，三训练集联合测试不是未见域定量验证。细尺度硬支持清除可能丢失静止属性，缺模态完整稳健性未证。</p></section>
+                <section class="paper-block"><h4>总结</h4><p>取锚点、时间条件与可靠残差，保留静止属性记忆作为对照。</p></section>
+                <section class="paper-block"><h4>研究相关性与启发</h4><p>原始应用领域：驾驶、机器人与室内RGB事件深度。可迁移模块或训练目标：慢RGB锚点加带真实时间的递归事件残差和跨速率一致损失。对应在研问题：TriPro中不同步与模糊时的可靠跨模态增量。预期计算和显存影响：RGB303M编码器仅锚点执行，快路径约11.2M仍含解码，属性头须重新计时。主要失效条件或数据风险：硬清除会损伤静态衣物属性，事件空包不代表属性消失，教师不能用于推理。最小验证实验：冻结TriPro两模态编码器，只把融合换为锚点残差，对比有无时间条件，做时偏、暗光、事件掉线，记录属性宏F1与校准误差。</p></section>
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+      <section class="panel" id="section-11">
+        <div class="panel__head">
+          <h2>在研课题 P4 · 查询覆盖压缩</h2>
+        </div>
+        <article class="paper-card" id="paper-6" data-paper-card data-top-pick="false">
+          <div class="paper-card__rank">01</div>
+          <div class="paper-card__body">
+            <div class="paper__header">
+              <div>
+              <p class="paper__section">在研课题 P4 · 查询覆盖压缩</p>
+              <h3>FraCT：帧级相关性指导全局Token覆盖与合并</h3>
+              <p class="paper__subtitle">Score Frames, Select Tokens: Question-Weighted Cross-Frame Token Coverage for Video Large Language Models</p>
+              </div>
+              <div class="paper__meta">
+                <span class="chip">Wed, 9 Dec 2026 08:18:01 UTC，arXiv v1，近期回看，非当日新增</span>
+                <span class="chip chip--accent">conditional</span>
+              </div>
+            </div>
+            <p class="paper-card__summary">P4，近期回看，非当日新增。匹配度高，覆盖加可靠合并机制可迁移，工程可行性中等。证据为全文含消融与计时，近期进展为首次映射。先按帧判断相关，再跨帧选择局部证据，能回应仅按patch文本相似度误删，固定预算和短事件风险仍保留。</p>
+            <div class="paper__grid">
+              <div>
+                <h4>作者 / 机构</h4>
+                <p>Zhiqian Yang、Bowen Wang、Junhao Chen、Yupei Guo、Fumio Okura、Yuta Nakashima</p>
+                <p class="muted">大阪大学</p>
+              </div>
+              <div>
+                <h4>原始链接</h4>
+                <p class="link-row">
+<a href="https://arxiv.org/abs/2612.14545" target="_blank" rel="noreferrer">论文</a><a href="https://arxiv.org/pdf/2612.14545" target="_blank" rel="noreferrer">PDF</a><a href="https://arxiv.org/html/2612.14545" target="_blank" rel="noreferrer">图源</a>                </p>
+              </div>
+            </div>
+            <details class="paper__details" >
+              <summary>展开详情</summary>
+              <div class="paper__details-body">
+                <section class="paper-block"><h4>选取理由</h4><p>P4，近期回看，非当日新增。匹配度高，覆盖加可靠合并机制可迁移，工程可行性中等。证据为全文含消融与计时，近期进展为首次映射。先按帧判断相关，再跨帧选择局部证据，能回应仅按patch文本相似度误删，固定预算和短事件风险仍保留。</p></section>
+                <section class="paper-block">
+                  <h4>研究背景</h4>
+                  <p class="paper-block__note">由原简报的核心问题、选取理由和相关性整理，不替代原文背景综述。</p>
+                  <p>对比视觉语言编码器主要对齐整图与文本，其patch相似度未必反映局部证据。直接按问题与patch相似度剪枝可能保留背景，整帧筛选又浪费局部预算。FraCT把打分粒度与选择粒度分开，用帧级语义权重指导局部覆盖，并将未选内容合并到代表token。</p>
+                </section>
+                <section class="paper-block"><h4>核心问题</h4><p>如何同时保留问题相关性和跨帧覆盖，避免把未经patch对齐训练的相似度直接当重要性，同时明确压缩后时间位置。
+对当前主题的关键意义在于：原始应用领域：视频多选问答。可迁移模块或训练目标：帧级语义权重、全局覆盖、未选内容合并与时间回放位置。对应在研问题：高频图像与事件token保留稀疏短时证据。预期计算和显存影响：减少LLM输入但保留视觉编码，额外文本塔与池化头及相似矩阵可能抬高选择峰值。主要失效条件或数据风险：问题与帧相关性弱时忽视物理前兆，合并稀释瞬态且未动态恢复。最小验证实验：在相同10%和5%预算比较全局TopK、无查询覆盖、帧权重覆盖，对1至3帧前兆单测召回并记录选择耗时与峰值显存。</p></section>
+                <section class="paper-block paper-block--method">
+                  <h4>方法与关键创新</h4>
+                  <figure class="method-figure">
+                    <img src="../assets/figures/fb5a0e6c4a0f1ae5.png" alt="Figure 3 : Overview of FraCT on LLaVA-Video. SigLIP’s text tower and pooling head produce query and frame embeddings, respectively. Their cosine similarities are converted into frame relevance weights ( Sec. 4.2 ), which guide facility location to select K K tokens globally across the video, prioritizing question-relevant information ( Sec. 4.3 ). Finally, unselected tokens are merged into their most similar selected tokens using the same weights ( Sec. 4.4 ).">
+                    <figcaption>Figure 3 : Overview of FraCT on LLaVA-Video. SigLIP’s text tower and pooling head produce query and frame embeddings, respectively. Their cosine similarities are converted into fra...</figcaption>
+                  </figure>
+                  <p>恢复SigLIP池化头并编码问题和选项，减去空查询相似度得到帧权重。对全视频token做加权facility-location贪心覆盖，未选token按相似性分配并加权合并。代表token放在对应内容连续组最早帧的位置。Qwen3-VL需要额外SigLIP评分器。
+阅读时需要把方法设计与主要结果一起看：OneVision四基准平均全量59.2，10%预算59.5，1%为54.1。10%时Qwen3-VL为65.9对全量68.4，不能称跨骨干无损。A6000表3全量1.59秒，10%为1.04秒、1%为0.78秒，额外权重0.87GB。10% 32.0TFLOPs对121.1，Token比例不等于整链FLOPs比例。</p>
+                </section>
+                <section class="paper-block"><h4>实验结果</h4><p>OneVision四基准平均全量59.2，10%预算59.5，1%为54.1。10%时Qwen3-VL为65.9对全量68.4，不能称跨骨干无损。A6000表3全量1.59秒，10%为1.04秒、1%为0.78秒，额外权重0.87GB。10% 32.0TFLOPs对121.1，Token比例不等于整链FLOPs比例。</p></section>
+                <section class="paper-block"><h4>局限性</h4><p>固定K而非在线自适应预算，贪心覆盖需相似矩阵和迭代，规模与显存必须实测。合并未提供按新查询动态恢复原token机制，可能混淆瞬态。多选问题利用所有候选选项，不等于事先知道答案。未核专用源码，无峰值显存与短前兆召回保证。</p></section>
+                <section class="paper-block"><h4>总结</h4><p>首先用同预算覆盖和短事件召回对照，避免只看通用QA均分。</p></section>
+                <section class="paper-block"><h4>研究相关性与启发</h4><p>原始应用领域：视频多选问答。可迁移模块或训练目标：帧级语义权重、全局覆盖、未选内容合并与时间回放位置。对应在研问题：高频图像与事件token保留稀疏短时证据。预期计算和显存影响：减少LLM输入但保留视觉编码，额外文本塔与池化头及相似矩阵可能抬高选择峰值。主要失效条件或数据风险：问题与帧相关性弱时忽视物理前兆，合并稀释瞬态且未动态恢复。最小验证实验：在相同10%和5%预算比较全局TopK、无查询覆盖、帧权重覆盖，对1至3帧前兆单测召回并记录选择耗时与峰值显存。</p></section>
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="trend-notes">
+        <div class="panel__head">
+          <h2>趋势判断</h2>
+        </div>
+        <article class="trend">
+          <h3>优先校验边界与代价</h3>
+          <p>1. 训练先验便宜不等于整个训练便宜。</p>
+          <p>2. 慢快路径复用应报告刷新峰值与最坏时延，而非只报平均。</p>
+          <p>3. 可靠性与覆盖不保证短事件保留，必须单列失效组。</p>
+        </article>
+      </section>
+    </section>
+  </main>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
